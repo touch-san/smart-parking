@@ -5,7 +5,9 @@ import java.time.LocalDateTime;
 
 public class CheckOutResponse {
     public String licensePlate;
-    public LocalDateTime entry;
-    public LocalDateTime exit;
+    public Long slotId;
+    public Long levelId;
+    public LocalDateTime entryTime;
+    public LocalDateTime exitTime;
     public BigDecimal fee;
 }
