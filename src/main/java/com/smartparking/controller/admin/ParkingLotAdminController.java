@@ -1,11 +1,11 @@
 package com.smartparking.controller.admin;
 
-import com.smartparking.domain.enums.SlotStatus;
-import com.smartparking.domain.enums.SlotType;
-import com.smartparking.domain.model.ParkingLevel;
-import com.smartparking.domain.model.ParkingLot;
-import com.smartparking.domain.model.ParkingSlot;
-import com.smartparking.domain.service.admin.ParkingLotAdminService;
+import com.smartparking.model.enums.SlotStatus;
+import com.smartparking.model.enums.SlotType;
+import com.smartparking.model.ParkingLevel;
+import com.smartparking.model.ParkingLot;
+import com.smartparking.model.ParkingSlot;
+import com.smartparking.service.ParkingLotAdminService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

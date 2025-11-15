@@ -1,16 +1,16 @@
 package com.smartparking.controller.user;
 
-import com.smartparking.domain.model.ParkingReceipt;
-import com.smartparking.domain.model.ParkingTicket;
-import com.smartparking.domain.repository.ParkingTicketRepository;
-import com.smartparking.domain.service.CheckInService;
-import com.smartparking.domain.service.CheckOutService;
+import com.smartparking.model.ParkingReceipt;
+import com.smartparking.model.ParkingTicket;
+import com.smartparking.repository.ParkingTicketRepository;
+import com.smartparking.service.CheckInService;
+import com.smartparking.service.CheckOutService;
 import com.smartparking.dto.request.CheckInRequest;
 import com.smartparking.dto.request.CheckOutRequest;
 import com.smartparking.dto.response.ActiveSessionResponse;
 import com.smartparking.dto.response.CheckInResponse;
 import com.smartparking.dto.response.CheckOutResponse;
-import com.smartparking.infrastructure.mapper.ParkingMapper;
+import com.smartparking.dto.mapper.ParkingMapper;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
