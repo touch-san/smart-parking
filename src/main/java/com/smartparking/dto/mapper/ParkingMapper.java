@@ -33,7 +33,7 @@ public class ParkingMapper {
 
     public ActiveSessionResponse toActiveSessionResponse(ParkingTicket ticket) {
         ActiveSessionResponse dto = new ActiveSessionResponse();
-        dto.licensePlate = ticket.getLicensePlate();
+        dto.licensePlate = ticket.getVehicle().getLicensePlate();
         dto.slotId = ticket.getSlotId();
         dto.levelId = ticket.getLevelId();
         dto.entryTime = ticket.getEntryTime();

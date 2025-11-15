@@ -1,11 +1,8 @@
 package com.smartparking.service.impl;
 
+import com.smartparking.model.*;
 import com.smartparking.model.enums.SlotStatus;
 import com.smartparking.model.enums.VehicleType;
-import com.smartparking.model.ParkingLevel;
-import com.smartparking.model.ParkingLot;
-import com.smartparking.model.ParkingSlot;
-import com.smartparking.model.ParkingTicket;
 import com.smartparking.repository.ParkingLotRepository;
 import com.smartparking.repository.ParkingTicketRepository;
 import com.smartparking.service.CheckInService;
@@ -48,11 +45,13 @@ public class CheckInServiceImpl implements CheckInService {
         lotRepository.save(lot);
 
         ParkingTicket ticket = new ParkingTicket();
-        ticket.setLicensePlate(licensePlate);
         ticket.setSlotId(slot.getId());
         ticket.setLevelId(findLevelOfSlot(lot, slot.getId()));
         ticket.setEntryTime(LocalDateTime.now());
-        ticket.setVehicleType(vehicleType);
+        Vehicle vehicle = new Vehicle();
+        vehicle.setLicensePlate(licensePlate);
+        vehicle.setType(vehicleType);
+        ticket.setVehicle(vehicle);
 
         return ticketRepository.save(ticket);
     }

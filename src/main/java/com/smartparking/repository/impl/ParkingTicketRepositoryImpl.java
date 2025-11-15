@@ -21,7 +21,7 @@ public class ParkingTicketRepositoryImpl implements ParkingTicketRepository {
             ticket.setId(idGenerator.getAndIncrement());
         }
 
-        activeTickets.put(ticket.getLicensePlate(), deepCopy(ticket));
+        activeTickets.put(ticket.getVehicle().getLicensePlate(), deepCopy(ticket));
         return ticket;
     }
 
@@ -40,7 +40,7 @@ public class ParkingTicketRepositoryImpl implements ParkingTicketRepository {
 
     @Override
     public void delete(ParkingTicket ticket) {
-        activeTickets.remove(ticket.getLicensePlate());
+        activeTickets.remove(ticket.getVehicle().getLicensePlate());
     }
 
     private ParkingTicket deepCopy(ParkingTicket original) {
@@ -48,12 +48,11 @@ public class ParkingTicketRepositoryImpl implements ParkingTicketRepository {
 
         ParkingTicket copy = new ParkingTicket();
         copy.setId(original.getId());
-        copy.setLicensePlate(original.getLicensePlate());
         copy.setSlotId(original.getSlotId());
         copy.setLevelId(original.getLevelId());
         copy.setEntryTime(original.getEntryTime());
         copy.setExitTime(original.getExitTime());
-        copy.setVehicleType(original.getVehicleType());
+        copy.setVehicle(original.getVehicle());
         return copy;
     }
 

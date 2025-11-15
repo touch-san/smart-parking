@@ -55,7 +55,7 @@ public class CheckOutServiceImpl implements CheckOutService {
         BigDecimal fee = feeStrategy.calculateFee(ticket, exitTime);
 
         ParkingReceipt receipt = new ParkingReceipt();
-        receipt.setLicensePlate(ticket.getLicensePlate());
+        receipt.setLicensePlate(ticket.getVehicle().getLicensePlate());
         receipt.setSlotId(ticket.getSlotId());
         receipt.setLevelId(ticket.getLevelId());
         receipt.setEntryTime(ticket.getEntryTime());

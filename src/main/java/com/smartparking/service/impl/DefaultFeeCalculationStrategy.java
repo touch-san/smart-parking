@@ -27,7 +27,7 @@ public class DefaultFeeCalculationStrategy implements FeeCalculationStrategy {
 
         long hours = (minutes + 59) / 60;
 
-        BigDecimal rate = RATES.getOrDefault(ticket.getVehicleType(), BigDecimal.ZERO);
+        BigDecimal rate = RATES.getOrDefault(ticket.getVehicle().getType(), BigDecimal.ZERO);
         return rate.multiply(BigDecimal.valueOf(hours));
     }
 

@@ -12,9 +12,7 @@ public class ParkingReceipt {
     private String licensePlate;
     private Long slotId;
     private Long levelId;
-
     private LocalDateTime entryTime;
     private LocalDateTime exitTime;
-
     private BigDecimal fee;
 }
