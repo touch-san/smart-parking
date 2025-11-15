@@ -24,7 +24,11 @@ public class ParkingTicket {
         copy.setLevelId(original.getLevelId());
         copy.setEntryTime(original.getEntryTime());
         copy.setExitTime(original.getExitTime());
-        copy.setVehicle(original.getVehicle());
+
+        Vehicle vehicle = new Vehicle();
+        vehicle.setType(original.getVehicle().getType());
+        vehicle.setLicensePlate(original.getVehicle().getLicensePlate());
+        copy.setVehicle(vehicle);
         return copy;
     }
 }

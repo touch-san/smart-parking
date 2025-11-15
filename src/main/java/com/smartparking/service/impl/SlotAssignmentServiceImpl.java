@@ -9,21 +9,23 @@ import com.smartparking.model.enums.VehicleType;
 import com.smartparking.service.SlotAssignmentService;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class SlotAssignmentServiceImpl implements SlotAssignmentService {
 
     @Override
-    public ParkingSlot findAvailableSlot(ParkingLot lot, VehicleType vehicleType) {
+    public Optional<ParkingSlot> findAvailableSlot(ParkingLot lot, VehicleType vehicleType) {
         SlotType needed = determineCompatibility(vehicleType);
         for (ParkingLevel level : lot.getLevels()) {
             for (ParkingSlot slot : level.getSlots()) {
                 if (slot.getStatus() == SlotStatus.AVAILABLE
                         && slot.getSlotType() == needed) {
-                    return slot;
+                    return Optional.of(slot);
                 }
             }
         }
-        return null;
+        return Optional.empty();
     }
 
     private SlotType determineCompatibility(VehicleType type) {

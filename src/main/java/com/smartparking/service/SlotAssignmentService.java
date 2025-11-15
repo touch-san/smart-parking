@@ -4,6 +4,8 @@ import com.smartparking.model.enums.VehicleType;
 import com.smartparking.model.ParkingLot;
 import com.smartparking.model.ParkingSlot;
 
+import java.util.Optional;
+
 public interface SlotAssignmentService {
-    ParkingSlot findAvailableSlot(ParkingLot lot, VehicleType vehicleType);
+    Optional<ParkingSlot> findAvailableSlot(ParkingLot lot, VehicleType vehicleType);
 }

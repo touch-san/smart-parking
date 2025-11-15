@@ -29,10 +29,9 @@ public class CheckInServiceImpl implements CheckInService {
         ParkingLot lot = lotRepository.findById(1L)
                 .orElseThrow(() -> new IllegalArgumentException("Parking lot not found"));
 
-        ParkingSlot slot = slotAssignmentService.findAvailableSlot(lot, vehicleType);
-        if (slot == null) {
-            throw new IllegalStateException("No suitable parking slot available");
-        }
+        ParkingSlot slot = slotAssignmentService.findAvailableSlot(lot, vehicleType)
+                .orElseThrow(() -> new IllegalArgumentException("No suitable parking slot available"));
+
         slot.setStatus(SlotStatus.OCCUPIED);
         lotRepository.save(lot);
 
