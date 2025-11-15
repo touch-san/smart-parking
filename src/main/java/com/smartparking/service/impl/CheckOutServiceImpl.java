@@ -21,7 +21,6 @@ public class CheckOutServiceImpl implements CheckOutService {
 
     @Override
     public ParkingReceipt checkOut(String licensePlate) {
-
         ParkingTicket ticket = ticketRepository.findActiveByLicense(licensePlate)
                 .orElseThrow(() -> new IllegalArgumentException("No active session found"));
 

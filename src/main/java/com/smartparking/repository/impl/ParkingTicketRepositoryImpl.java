@@ -10,6 +10,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 
+import static com.smartparking.model.ParkingTicket.deepCopy;
+
 @Repository
 public class ParkingTicketRepositoryImpl implements ParkingTicketRepository {
     private final Map<String, ParkingTicket> activeTickets = new HashMap<>();
@@ -34,26 +36,13 @@ public class ParkingTicketRepositoryImpl implements ParkingTicketRepository {
     @Override
     public List<ParkingTicket> findAllActive() {
         return activeTickets.values().stream()
-                .map(this::deepCopy)
+                .map(ParkingTicket::deepCopy)
                 .toList();
     }
 
     @Override
     public void delete(ParkingTicket ticket) {
         activeTickets.remove(ticket.getVehicle().getLicensePlate());
-    }
-
-    private ParkingTicket deepCopy(ParkingTicket original) {
-        if (original == null) return null;
-
-        ParkingTicket copy = new ParkingTicket();
-        copy.setId(original.getId());
-        copy.setSlotId(original.getSlotId());
-        copy.setLevelId(original.getLevelId());
-        copy.setEntryTime(original.getEntryTime());
-        copy.setExitTime(original.getExitTime());
-        copy.setVehicle(original.getVehicle());
-        return copy;
     }
 
 }
