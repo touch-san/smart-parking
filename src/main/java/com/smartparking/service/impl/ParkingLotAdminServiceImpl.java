@@ -1,25 +1,22 @@
 package com.smartparking.service.impl;
 
-import com.smartparking.model.enums.SlotStatus;
-import com.smartparking.model.enums.SlotType;
 import com.smartparking.model.ParkingLevel;
 import com.smartparking.model.ParkingLot;
 import com.smartparking.model.ParkingSlot;
+import com.smartparking.model.enums.SlotStatus;
+import com.smartparking.model.enums.SlotType;
 import com.smartparking.repository.ParkingLotRepository;
 import com.smartparking.service.ParkingLotAdminService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class ParkingLotAdminServiceImpl implements ParkingLotAdminService {
-
     private final ParkingLotRepository lotRepository;
-
-    public ParkingLotAdminServiceImpl(ParkingLotRepository lotRepository) {
-        this.lotRepository = lotRepository;
-    }
 
     @Override
     public ParkingLot createParkingLot(String name) {

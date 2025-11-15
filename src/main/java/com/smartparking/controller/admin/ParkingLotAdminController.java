@@ -6,17 +6,15 @@ import com.smartparking.model.ParkingLevel;
 import com.smartparking.model.ParkingLot;
 import com.smartparking.model.ParkingSlot;
 import com.smartparking.service.ParkingLotAdminService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/admin/parking-lots")
 public class ParkingLotAdminController {
     private final ParkingLotAdminService adminService;
-
-    public ParkingLotAdminController(ParkingLotAdminService adminService) {
-        this.adminService = adminService;
-    }
 
     @PostMapping
     public ResponseEntity<ParkingLot> createParkingLot(@RequestParam String name) {

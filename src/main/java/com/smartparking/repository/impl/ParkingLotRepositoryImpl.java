@@ -6,16 +6,12 @@ import com.smartparking.model.ParkingSlot;
 import com.smartparking.repository.ParkingLotRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
 public class ParkingLotRepositoryImpl implements ParkingLotRepository {
-    private final ConcurrentMap<Long, ParkingLot> storage = new ConcurrentHashMap<>();
+    private final Map<Long, ParkingLot> storage = new HashMap<>();
     private final AtomicLong idGenerator = new AtomicLong(1);
 
     @Override
@@ -35,7 +31,10 @@ public class ParkingLotRepositoryImpl implements ParkingLotRepository {
 
     @Override
     public void deleteById(Long id) {
-        storage.remove(id);
+        ParkingLot removed = storage.remove(id);
+        if (removed == null) {
+            throw new IllegalStateException("No parking lot with id " + id);
+        }
     }
 
     private ParkingLot deepCopy(ParkingLot original) {

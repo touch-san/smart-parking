@@ -6,27 +6,18 @@ import com.smartparking.repository.ParkingLotRepository;
 import com.smartparking.repository.ParkingTicketRepository;
 import com.smartparking.service.CheckOutService;
 import com.smartparking.service.FeeCalculationStrategy;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Service
+@RequiredArgsConstructor
 public class CheckOutServiceImpl implements CheckOutService {
-
     private final ParkingTicketRepository ticketRepository;
     private final ParkingLotRepository lotRepository;
     private final FeeCalculationStrategy feeStrategy;
-
-    public CheckOutServiceImpl(
-            ParkingTicketRepository ticketRepository,
-            ParkingLotRepository lotRepository,
-            FeeCalculationStrategy feeStrategy
-    ) {
-        this.ticketRepository = ticketRepository;
-        this.lotRepository = lotRepository;
-        this.feeStrategy = feeStrategy;
-    }
 
     @Override
     public ParkingReceipt checkOut(String licensePlate) {

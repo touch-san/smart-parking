@@ -12,7 +12,6 @@ import java.util.Map;
 
 @Service
 public class DefaultFeeCalculationStrategy implements FeeCalculationStrategy {
-
     private static final Map<VehicleType, BigDecimal> RATES = Map.of(
             VehicleType.MOTORCYCLE, BigDecimal.valueOf(1),
             VehicleType.CAR, BigDecimal.valueOf(2),

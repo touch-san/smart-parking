@@ -11,31 +11,20 @@ import com.smartparking.dto.response.ActiveSessionResponse;
 import com.smartparking.dto.response.CheckInResponse;
 import com.smartparking.dto.response.CheckOutResponse;
 import com.smartparking.dto.mapper.ParkingMapper;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/parking")
 public class ParkingController {
     private final CheckInService checkInService;
     private final CheckOutService checkOutService;
     private final ParkingTicketRepository ticketRepository;
     private final ParkingMapper mapper;
-
-    public ParkingController(
-            CheckInService checkInService,
-            CheckOutService checkOutService,
-            ParkingTicketRepository ticketRepository,
-            ParkingMapper mapper
-    ) {
-        this.checkInService = checkInService;
-        this.checkOutService = checkOutService;
-        this.ticketRepository = ticketRepository;
-        this.mapper = mapper;
-    }
-
 
     @PostMapping("/check-in")
     public ResponseEntity<CheckInResponse> checkIn(@RequestBody CheckInRequest request) {

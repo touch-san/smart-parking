@@ -7,25 +7,17 @@ import com.smartparking.repository.ParkingLotRepository;
 import com.smartparking.repository.ParkingTicketRepository;
 import com.smartparking.service.CheckInService;
 import com.smartparking.service.SlotAssignmentService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
 @Service
+@RequiredArgsConstructor
 public class CheckInServiceImpl implements CheckInService {
     private final ParkingLotRepository lotRepository;
     private final ParkingTicketRepository ticketRepository;
     private final SlotAssignmentService slotAssignmentService;
-
-    public CheckInServiceImpl(
-            ParkingLotRepository lotRepository,
-            ParkingTicketRepository ticketRepository,
-            SlotAssignmentService slotAssignmentService
-    ) {
-        this.lotRepository = lotRepository;
-        this.ticketRepository = ticketRepository;
-        this.slotAssignmentService = slotAssignmentService;
-    }
 
     @Override
     public ParkingTicket checkIn(String licensePlate, VehicleType vehicleType) {

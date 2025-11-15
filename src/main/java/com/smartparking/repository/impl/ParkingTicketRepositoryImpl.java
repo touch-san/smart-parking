@@ -4,15 +4,15 @@ import com.smartparking.model.ParkingTicket;
 import com.smartparking.repository.ParkingTicketRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
 public class ParkingTicketRepositoryImpl implements ParkingTicketRepository {
-    private final ConcurrentMap<String, ParkingTicket> activeTickets = new ConcurrentHashMap<>();
+    private final Map<String, ParkingTicket> activeTickets = new HashMap<>();
     private final AtomicLong idGenerator = new AtomicLong(1);
 
     @Override
