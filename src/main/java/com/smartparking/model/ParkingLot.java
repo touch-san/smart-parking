@@ -11,7 +11,7 @@ import java.util.List;
 public class ParkingLot {
     private Long id;
     private String name;
-    private List<ParkingLevel> levels;
+    private List<ParkingLevel> levels = new ArrayList<>();
 
     public static ParkingLot deepCopy(ParkingLot original) {
         if (original == null) return null;
